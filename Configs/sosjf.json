@@ -1,0 +1,96 @@
+﻿{
+  "name": "SOS-JF - Cards (Pontos/Abrigos) com pagina\u00E7\u00E3o",
+  "startUrl": "https://www.sos-jf.online/",
+  "headless": false,
+  "timeoutSeconds": 25,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//article[starts-with(@id,\u0027point-\u0027)]//h3",
+      "timeoutSeconds": 25,
+      "value": null,
+      "rowContainerXPath": null,
+      "rowFields": null,
+      "nextButtonXPath": null,
+      "maxPages": null,
+      "waitAfterClickMs": null,
+      "ms": null
+    },
+    {
+      "type": "ExtractRow",
+      "xpath": null,
+      "timeoutSeconds": null,
+      "value": null,
+      "rowContainerXPath": "//article[starts-with(@id,\u0027point-\u0027)]",
+      "rowFields": [
+        {
+          "fieldName": "titulo",
+          "relativeXPath": ".//h3",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "tipo",
+          "relativeXPath": ".//span[contains(.,\u0027Ponto de Coleta\u0027) or contains(.,\u0027Abrigo\u0027)]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "endereco",
+          "relativeXPath": ".//p[contains(.,\u0027\u2014\u0027)][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "bairro",
+          "relativeXPath": ".//span[contains(@class,\u0027neighborhood\u0027) or starts-with(@class,\u0027_neighborhood\u0027)][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "horario",
+          "relativeXPath": ".//span[contains(.,\u0027Segunda\u0027) or contains(.,\u0027Domingo\u0027) or contains(.,\u002724h\u0027)][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "telefone_href",
+          "relativeXPath": ".//a[starts-with(@href,\u0027tel:\u0027)][1]",
+          "attribute": "href"
+        },
+        {
+          "fieldName": "telefone_texto",
+          "relativeXPath": ".//a[starts-with(@href,\u0027tel:\u0027)][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "itens_aceitos",
+          "relativeXPath": ".//ul[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "observacoes",
+          "relativeXPath": ".//p[contains(@class,\u0027_notes\u0027) or contains(.,\u0027\u2139\uFE0F\u0027)][1]",
+          "attribute": "innerText"
+        }
+      ],
+      "nextButtonXPath": null,
+      "maxPages": null,
+      "waitAfterClickMs": null,
+      "ms": null
+    },
+    {
+      "type": "Pagination",
+      "xpath": null,
+      "timeoutSeconds": null,
+      "value": null,
+      "rowContainerXPath": null,
+      "rowFields": null,
+      "nextButtonXPath": "//button[contains(@aria-label,\u0027Pr\u00F3xima p\u00E1gina\u0027) and not(@disabled)]",
+      "maxPages": 50,
+      "waitAfterClickMs": 1400,
+      "ms": null
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "sosjf.csv"
+  }
+}

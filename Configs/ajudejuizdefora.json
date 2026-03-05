@@ -1,0 +1,84 @@
+{
+  "name": "Ajude Juiz de Fora - Abrigos",
+  "startUrl": "https://ajudejuizdefora.vercel.app/",
+  "headless": false,
+  "timeoutSeconds": 30,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//button[contains(.,'Abrigos')]",
+      "timeoutSeconds": 30
+    },
+    {
+      "type": "Click",
+      "xpath": "//button[contains(.,'Abrigos')]"
+    },
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,'bg-card') and .//h3 and .//*[contains(@class,'status-')]]",
+      "timeoutSeconds": 30
+    },
+    {
+      "type": "ExtractRow",
+      "rowContainerXPath": "//div[contains(@class,'bg-card') and .//h3 and .//*[contains(@class,'status-')]]",
+      "rowFields": [
+        {
+          "fieldName": "nome_local",
+          "relativeXPath": ".//h3[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "bairro",
+          "relativeXPath": ".//h3[1]/following::p[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "status",
+          "relativeXPath": ".//*[contains(@class,'status-')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "atualizado",
+          "relativeXPath": ".//span[contains(.,'Atualizado')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "endereco",
+          "relativeXPath": ".//div[.//*[contains(@class,'lucide-map-pin')]]//span[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "telefone",
+          "relativeXPath": ".//div[.//*[contains(@class,'lucide-phone')]]//button[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "horario",
+          "relativeXPath": ".//div[.//*[contains(@class,'lucide-clock')]]//span[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "responsavel",
+          "relativeXPath": ".//div[contains(.,'Responsável:')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "necessidades_raw",
+          "relativeXPath": ".//div[.//p[contains(.,'Necessidades Atuais')]][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "maps_url",
+          "relativeXPath": ".//a[contains(.,'Abrir no Google Maps')][1]",
+          "attribute": "href"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "ajudajf_abrigos.csv"
+  }
+}

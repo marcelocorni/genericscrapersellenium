@@ -1,0 +1,75 @@
+{
+  "name": "SOS Animais",
+  "startUrl": "https://sosanimaismg.codeheroes.com.br/",
+  "headless": false,
+  "timeoutSeconds": 30,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,'bg-card') and .//img and .//h3]",
+      "timeoutSeconds": 30
+    },
+    {
+      "type": "ExtractRow",
+      "rowContainerXPath": "//div[contains(@class,'bg-card') and .//img and .//h3]",
+      "rowFields": [
+        {
+          "fieldName": "pet_nome",
+          "relativeXPath": ".//h3[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "responsavel",
+          "relativeXPath": ".//h3[1]/following::p[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "status",
+          "relativeXPath": ".//div[contains(@class,'absolute') and contains(@class,'top-2.5')][.//span[contains(@class,'text-status')]]//span[contains(@class,'text-status')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "especie_emoji",
+          "relativeXPath": ".//div[contains(@class,'absolute') and contains(@class,'top-2.5') and contains(@class,'right-2.5')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "cidade",
+          "relativeXPath": ".//span[.//*[contains(@class,'lucide-map-pin')]]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "datahora",
+          "relativeXPath": ".//span[.//*[contains(@class,'lucide-calendar')]]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "descricao",
+          "relativeXPath": ".//p[contains(@class,'line-clamp-2')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "img_url",
+          "relativeXPath": ".//img[1]",
+          "attribute": "src"
+        },
+        {
+          "fieldName": "img_alt",
+          "relativeXPath": ".//img[1]",
+          "attribute": "alt"
+        },
+        {
+          "fieldName": "whatsapp_url",
+          "relativeXPath": ".//a[starts-with(@href,'https://wa.me/')][1]",
+          "attribute": "href"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "sosanimais.csv"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "SOS Minas - Voluntários",
+  "startUrl": "https://sosminas.growberry.com.br/",
+  "headless": false,
+  "timeoutSeconds": 30,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,'grid') and contains(@class,'grid-cols-3')]//div[contains(@class,'cursor-pointer') and .//*[contains(@class,'lucide-users')] and .//h3[contains(.,'Volunt')]]",
+      "timeoutSeconds": 45
+    },
+    {
+      "type": "Click",
+      "xpath": "//div[contains(@class,'grid') and contains(@class,'grid-cols-3')]//div[contains(@class,'cursor-pointer') and .//*[contains(@class,'lucide-users')] and .//h3[contains(.,'Volunt')]]"
+    },
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,'bg-card') and .//a[starts-with(@href,'#/voluntario/')]]",
+      "timeoutSeconds": 45
+    },
+    {
+      "type": "ExtractRow",
+      "rowContainerXPath": "//div[contains(@class,'bg-card') and .//a[starts-with(@href,'#/voluntario/')]]",
+      "rowFields": [
+        {
+          "fieldName": "nome",
+          "relativeXPath": ".//h4[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "perfil_href",
+          "relativeXPath": ".//a[starts-with(@href,'#/voluntario/')][1]",
+          "attribute": "href"
+        },
+
+        {
+          "fieldName": "data",
+          "relativeXPath": ".//span[contains(@class,'text-xs') and contains(@class,'text-muted-foreground')][1]",
+          "attribute": "innerText"
+        },
+
+        {
+          "fieldName": "tags_raw",
+          "relativeXPath": ".//div[contains(@class,'flex') and contains(@class,'flex-wrap')][1]",
+          "attribute": "innerText"
+        },
+
+        {
+          "fieldName": "descricao",
+          "relativeXPath": ".//p[contains(@class,'text-sm')][1]",
+          "attribute": "innerText"
+        },
+
+        {
+          "fieldName": "whatsapp_url",
+          "relativeXPath": ".//a[starts-with(@href,'https://wa.me/')][1]",
+          "attribute": "href"
+        }
+      ]
+    },
+    {
+      "type": "Pagination",
+      "nextButtonXPath": "//button[contains(.,'Carregar mais') and contains(.,'restantes') and not(@disabled)]",
+      "maxPages": 500,
+      "waitAfterClickMs": 1200
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "sosjf_voluntarios_{yyyyMMdd_HHmmss}.csv"
+  }
+}

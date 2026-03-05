@@ -1,0 +1,110 @@
+﻿{
+  "name": "Cidade que Cuida - Pedidos",
+  "startUrl": "https://www.cidadequecuida.com.br/listagens?tipo=pedido",
+  "headless": false,
+  "timeoutSeconds": 30,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,\u0027card-listing\u0027)]",
+      "timeoutSeconds": 30,
+      "value": null,
+      "rowContainerXPath": null,
+      "rowFields": null,
+      "nextButtonXPath": null,
+      "maxPages": null,
+      "waitAfterClickMs": null,
+      "ms": null,
+      "RowExpandButtonXPath": null,
+      "RowExpandWaitXPath": null,
+      "RowCollapseButtonXPath": null
+    },
+    {
+      "type": "ExtractRow",
+      "xpath": null,
+      "timeoutSeconds": null,
+      "value": null,
+      "rowContainerXPath": "//div[contains(@class,\u0027card-listing\u0027)]",
+      "rowFields": [
+        {
+          "fieldName": "tipo",
+          "relativeXPath": ".//*[contains(@class,\u0027badge-tipo-pedido\u0027)][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "nome",
+          "relativeXPath": ".//p[contains(@class,\u0027text-sm\u0027)][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "local",
+          "relativeXPath": ".//span[contains(.,\u0027\u2013\u0027) or contains(.,\u0027-\u0027)][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "retirada_entrega",
+          "relativeXPath": ".//span[contains(.,\u0027retirar\u0027) or contains(.,\u0027Retirar\u0027) or contains(.,\u0027entrego\u0027) or contains(.,\u0027Entrego\u0027)][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "descricao",
+          "relativeXPath": ".//p[contains(@class,\u0027italic\u0027)][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "publicado",
+          "relativeXPath": ".//div[contains(@class,\u0027text-xs\u0027)]/span[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "expira",
+          "relativeXPath": ".//*[contains(.,\u0027Expira em\u0027)][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "contato_titulo",
+          "relativeXPath": ".//p[contains(.,\u0027Falar com\u0027)][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "contato_telefone",
+          "relativeXPath": "(.//p[contains(.,\u0027Combine os detalhes\u0027)]/following::p[contains(.,\u0027(\u0027)])[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "contato_whatsapp_url",
+          "relativeXPath": ".//a[starts-with(@href,\u0027https://wa.me/\u0027)][1]",
+          "attribute": "href"
+        }
+      ],
+      "nextButtonXPath": null,
+      "maxPages": null,
+      "waitAfterClickMs": null,
+      "ms": null,
+      "RowExpandButtonXPath": ".//button[contains(.,\u0027Oferecer ajuda\u0027)][1]",
+      "RowExpandWaitXPath": ".//a[starts-with(@href,\u0027https://wa.me/\u0027)][1]",
+      "RowCollapseButtonXPath": ".//div[.//p[contains(.,\u0027Falar com\u0027)]]//button[1]"
+    },
+    {
+      "type": "Pagination",
+      "xpath": null,
+      "timeoutSeconds": null,
+      "value": null,
+      "rowContainerXPath": null,
+      "rowFields": null,
+      "nextButtonXPath": "//button[contains(.,\u0027Carregar mais\u0027) and not(@disabled)]",
+      "maxPages": 200,
+      "waitAfterClickMs": 1200,
+      "ms": null,
+      "RowExpandButtonXPath": null,
+      "RowExpandWaitXPath": null,
+      "RowCollapseButtonXPath": null
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "cidadequecuida_pedidos.csv"
+  }
+}

@@ -1,0 +1,95 @@
+﻿{
+  "name": "Cidade que Cuida - Voluntários",
+  "startUrl": "https://www.cidadequecuida.com.br/listagens?tipo=voluntario",
+  "headless": false,
+  "timeoutSeconds": 30,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,'card-listing')]",
+      "timeoutSeconds": 30
+    },
+    {
+      "type": "ExtractRow",
+      "rowContainerXPath": "//div[contains(@class,'card-listing')]",
+
+      "rowExpandButtonXPath": ".//button[contains(.,'Entrar em contato')][1]",
+      "rowExpandWaitXPath": ".//a[starts-with(@href,'https://wa.me/')][1]",
+      "rowCollapseButtonXPath": ".//div[.//p[contains(.,'Falar com')]]//button[1]",
+
+      "rowFields": [
+        {
+          "fieldName": "tipo",
+          "relativeXPath": ".//*[contains(@class,'badge-tipo-voluntario')][1]",
+          "attribute": "innerText"
+        },
+
+        {
+          "fieldName": "nome",
+          "relativeXPath": ".//p[contains(@class,'text-sm')][1]",
+          "attribute": "innerText"
+        },
+
+        {
+          "fieldName": "area_atuacao",
+          "relativeXPath": ".//div[contains(@class,'flex') and contains(@class,'flex-col')][1]",
+          "attribute": "innerText"
+        },
+
+        {
+          "fieldName": "local",
+          "relativeXPath": ".//span[contains(.,'–') or contains(.,'-')][1]",
+          "attribute": "innerText"
+        },
+
+        {
+          "fieldName": "descricao",
+          "relativeXPath": ".//p[contains(@class,'italic')][1]",
+          "attribute": "innerText"
+        },
+
+        {
+          "fieldName": "publicado",
+          "relativeXPath": ".//div[contains(@class,'text-xs')]/span[1]",
+          "attribute": "innerText"
+        },
+
+        {
+          "fieldName": "expira",
+          "relativeXPath": ".//*[contains(.,'Expira em')][1]",
+          "attribute": "innerText"
+        },
+
+        {
+          "fieldName": "contato_titulo",
+          "relativeXPath": ".//p[contains(.,'Falar com')][1]",
+          "attribute": "innerText"
+        },
+
+        {
+          "fieldName": "contato_telefone",
+          "relativeXPath": "(.//p[contains(.,'Combine os detalhes')]/following::p[contains(.,'(')])[1]",
+          "attribute": "innerText"
+        },
+
+        {
+          "fieldName": "contato_whatsapp_url",
+          "relativeXPath": ".//a[starts-with(@href,'https://wa.me/')][1]",
+          "attribute": "href"
+        }
+      ]
+    },
+    {
+      "type": "Pagination",
+      "nextButtonXPath": "//button[contains(.,'Carregar mais') and not(@disabled)]",
+      "maxPages": 200,
+      "waitAfterClickMs": 1200
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "cidadequecuida_voluntarios.csv"
+  }
+}

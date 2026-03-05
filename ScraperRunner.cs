@@ -1,5 +1,6 @@
 ﻿using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
+using OpenQA.Selenium.Interactions;
 using OpenQA.Selenium.Support.UI;
 using SeleniumExtras.WaitHelpers;
 using System;
@@ -17,6 +18,51 @@ namespace GenericScraperWinForms
 
         public Task<ScrapeResult> RunAsync(ScraperConfig config)
             => Task.Run(() => RunInternal(config));
+
+        private void SafeClick(IWebDriver driver, IWebElement el, TimeSpan timeout)
+        {
+            // 1) Scroll até o elemento (centro)
+            try
+            {
+                ((IJavaScriptExecutor)driver).ExecuteScript(
+                    "arguments[0].scrollIntoView({block:'center', inline:'center'});", el);
+            }
+            catch { /* ignore */ }
+
+            // 2) Pequena pausa pra estabilizar layout
+            System.Threading.Thread.Sleep(150);
+
+            // 3) Tenta clique normal com retry curto
+            var wait = new WebDriverWait(driver, timeout);
+            wait.IgnoreExceptionTypes(typeof(StaleElementReferenceException));
+
+            try
+            {
+                wait.Until(d => el.Displayed && el.Enabled);
+                el.Click();
+                return;
+            }
+            catch (ElementClickInterceptedException)
+            {
+                // fallback 1: Actions click
+                try
+                {
+                    var actions = new Actions(driver);
+                    actions.MoveToElement(el).Pause(TimeSpan.FromMilliseconds(100)).Click().Perform();
+                    return;
+                }
+                catch { /* fallback */ }
+
+                // fallback 2: JS click
+                ((IJavaScriptExecutor)driver).ExecuteScript("arguments[0].click();", el);
+                return;
+            }
+            catch (StaleElementReferenceException)
+            {
+                // o chamador deve re-localizar o elemento se necessário
+                throw;
+            }
+        }
 
         private ScrapeResult RunInternal(ScraperConfig config)
         {
@@ -124,9 +170,48 @@ namespace GenericScraperWinForms
                         {
                             var row = new Dictionary<string, string>();
 
-                            foreach (var rf in step.RowFields)
+                            // ✅ NOVO: expandir row se configurado
+                            if (!string.IsNullOrWhiteSpace(step.RowExpandButtonXPath))
                             {
+                                try
+                                {
+                                    var btn = c.FindElements(By.XPath(step.RowExpandButtonXPath)).FirstOrDefault();
+                                    if (btn != null)
+                                    {
+                                        SafeClick(driver, btn, baseTimeout);
+
+                                        if (!string.IsNullOrWhiteSpace(step.RowExpandWaitXPath))
+                                        {
+                                            var w = new WebDriverWait(driver, TimeSpan.FromSeconds(8));
+                                            w.IgnoreExceptionTypes(typeof(NoSuchElementException), typeof(StaleElementReferenceException));
+                                            w.Until(_ =>
+                                            {
+                                                var ok = c.FindElements(By.XPath(step.RowExpandWaitXPath)).FirstOrDefault();
+                                                return ok != null && ok.Displayed;
+                                            });
+                                        }
+                                    }
+                                }
+                                catch { /* segue mesmo se não expandir */ }
+                            }
+
+                            // ... aqui continua sua extração normal de rowFields
+                            foreach (var rf in step.RowFields)
                                 row[rf.FieldName] = SafeExtractRelative(c, rf.RelativeXPath, rf.Attribute);
+
+                            // ✅ NOVO: fechar row (opcional)
+                            if (!string.IsNullOrWhiteSpace(step.RowCollapseButtonXPath))
+                            {
+                                try
+                                {
+                                    var close = c.FindElements(By.XPath(step.RowCollapseButtonXPath)).FirstOrDefault();
+                                    if (close != null)
+                                    {
+                                        SafeClick(driver, close, baseTimeout);
+                                        System.Threading.Thread.Sleep(120);
+                                    }
+                                }
+                                catch { }
                             }
 
                             result.Rows.Add(row);
@@ -138,41 +223,66 @@ namespace GenericScraperWinForms
                         if (string.IsNullOrWhiteSpace(step.NextButtonXPath))
                             throw new Exception("Pagination exige nextButtonXPath.");
 
-                        var maxPages = step.MaxPages ?? 1;
-                        var waitMs = step.WaitAfterClickMs ?? 1200;
+                        int? maxPages = step.MaxPages <= 0 ? 50 : step.MaxPages;
+                        int? waitMs = step.WaitAfterClickMs <= 0 ? 1200 : step.WaitAfterClickMs;
 
-                        _log.Info($"Pagination: next={step.NextButtonXPath} maxPages={maxPages}");
+                        // Use o RowContainerXPath do primeiro ExtractRow como referência de "cards"
+                        var extractRow = config.Steps.FirstOrDefault(s => s.Type == "ExtractRow");
+                        var cardsXPath = extractRow?.RowContainerXPath;
 
-                        // Estratégia: para cada página adicional, clica "next", espera, e re-executa o bloco anterior "ExtractRow" (se existir)
-                        var extractRowSteps = config.Steps.Where(s => s.Type == "ExtractRow").ToList();
-                        if (extractRowSteps.Count == 0)
-                            _log.Warn("Pagination sem ExtractRow no steps[]. Você provavelmente quer um ExtractRow antes.");
+                        if (string.IsNullOrWhiteSpace(cardsXPath))
+                            throw new Exception("Para LoadMore/Pagination robusto, é necessário existir um ExtractRow com rowContainerXPath (cards).");
 
-                        for (int page = 2; page <= maxPages; page++)
+                        for (int page = 1; page <= maxPages; page++)
                         {
-                            var nextEls = driver.FindElements(By.XPath(step.NextButtonXPath!));
-                            if (nextEls.Count == 0)
+                            var beforeCount = driver.FindElements(By.XPath(cardsXPath)).Count;
+
+                            var next = driver.FindElements(By.XPath(step.NextButtonXPath)).FirstOrDefault();
+                            if (next == null || !next.Displayed || !next.Enabled)
                             {
-                                _log.Info("Não encontrou botão next. Encerrando paginação.");
+                                _log.Info("Botão de carregar mais/próxima página não encontrado. Encerrando.");
                                 break;
                             }
 
-                            var next = nextEls.FirstOrDefault(e => e.Displayed && e.Enabled);
-                            if (next == null)
+                            _log.Info($"Clique em carregar mais (iter {page}). Cards antes: {beforeCount}");
+
+                            // clique robusto (use seu SafeClick)
+                            SafeClick(driver, next, baseTimeout);
+
+                            // Espera: quantidade de cards aumentar ou timeout
+                            var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(12));
+                            wait.IgnoreExceptionTypes(typeof(NoSuchElementException), typeof(StaleElementReferenceException));
+
+                            bool grew = false;
+                            try
                             {
-                                _log.Info("Botão next não está disponível (disabled/hidden). Encerrando paginação.");
-                                break;
+                                grew = wait.Until(d =>
+                                {
+                                    var nowCount = d.FindElements(By.XPath(cardsXPath)).Count;
+                                    return nowCount > beforeCount;
+                                });
+                            }
+                            catch
+                            {
+                                grew = false;
                             }
 
-                            _log.Info($"Indo para página {page}...");
-                            next.Click();
-                            System.Threading.Thread.Sleep(waitMs);
-
-                            // re-executa ExtractRow (pega dados da página nova)
-                            foreach (var ers in extractRowSteps)
+                            if (!grew)
                             {
+                                // fallback: espera fixa curta e reavalia
+                                System.Threading.Thread.Sleep(Convert.ToInt32(waitMs));
+                                var afterCount = driver.FindElements(By.XPath(cardsXPath)).Count;
+
+                                if (afterCount <= beforeCount)
+                                {
+                                    _log.Info("Após clicar, a lista não aumentou. Provável fim dos registros. Encerrando.");
+                                    break;
+                                }
+                            }
+
+                            // Re-executa os ExtractRow (se seu pagination já faz isso, mantenha)
+                            foreach (var ers in config.Steps.Where(s => s.Type == "ExtractRow"))
                                 ExecuteStep(driver, ers, baseTimeout, config, result);
-                            }
                         }
 
                         break;
@@ -185,21 +295,27 @@ namespace GenericScraperWinForms
         private static IWebElement WaitVisible(IWebDriver driver, string xpath, TimeSpan timeout)
         {
             var wait = new WebDriverWait(driver, timeout);
-            return wait.Until(driver =>
+
+            // Ignora exceções comuns durante espera
+            wait.IgnoreExceptionTypes(typeof(NoSuchElementException), typeof(StaleElementReferenceException));
+
+            return wait.Until(d =>
             {
-                var el = driver.FindElement(By.XPath(xpath));
-                return el.Displayed ? el : null;
-            });
+                var el = d.FindElements(By.XPath(xpath)).FirstOrDefault();
+                return (el != null && el.Displayed) ? el : null;
+            })!;
         }
 
         private static IWebElement WaitClickable(IWebDriver driver, string xpath, TimeSpan timeout)
         {
             var wait = new WebDriverWait(driver, timeout);
-            return wait.Until(driver =>
+            wait.IgnoreExceptionTypes(typeof(NoSuchElementException), typeof(StaleElementReferenceException));
+
+            return wait.Until(d =>
             {
-                var el = driver.FindElement(By.XPath(xpath));
-                return (el.Displayed && el.Enabled) ? el : null;
-            });
+                var el = d.FindElements(By.XPath(xpath)).FirstOrDefault();
+                return (el != null && el.Displayed && el.Enabled) ? el : null;
+            })!;
         }
 
         private string SafeExtract(IWebDriver driver, string xpath, string attribute, TimeSpan timeout)

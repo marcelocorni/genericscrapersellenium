@@ -88,6 +88,10 @@ namespace GenericScraperWinForms
         // Sleep
         [JsonPropertyName("ms")]
         public int? Ms { get; set; }
+
+        public string? RowExpandButtonXPath { get; set; }      // xpath RELATIVO ao container (começa com .//)
+        public string? RowExpandWaitXPath { get; set; }        // xpath RELATIVO (elemento que aparece quando expandiu)
+        public string? RowCollapseButtonXPath { get; set; }    // xpath RELATIVO (botão X para fechar)
     }
 
     public sealed class RowFieldConfig

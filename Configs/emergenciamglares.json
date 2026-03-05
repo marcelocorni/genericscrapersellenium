@@ -1,0 +1,59 @@
+﻿{
+  "name": "Emerg\u00EAncia MG",
+  "startUrl": "https://emergencia-mg.netlify.app/lares-temporarios",
+  "headless": false,
+  "timeoutSeconds": 20,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//body",
+      "timeoutSeconds": 20,
+      "value": null,
+      "rowContainerXPath": null,
+      "rowFields": null,
+      "nextButtonXPath": null,
+      "maxPages": null,
+      "waitAfterClickMs": null,
+      "ms": null
+    },
+    {
+      "type": "ExtractRow",
+      "xpath": null,
+      "timeoutSeconds": 20,
+      "value": null,
+      "rowContainerXPath": "//a[contains(@class,\u0027contact-card lar\u0027)]",
+      "rowFields": [
+        {
+          "fieldName": "titulo",
+          "relativeXPath": ".//div[contains(@class,\u0027card-body\u0027)]//div[contains(@class,\u0027card-title\u0027)]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "url_telefone",
+          "relativeXPath": ".",
+          "attribute": "href"
+        },
+        {
+          "fieldName": "tipo",
+          "relativeXPath": ".//div[contains(@class,\u0027card-body\u0027)]//div[contains(@class,\u0027contact-tags\u0027)]//span",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "descricao",
+          "relativeXPath": ".//div[contains(@class,\u0027card-body\u0027)]//div[contains(@class,\u0027card-desc\u0027)]",
+          "attribute": "innerText"
+        }
+      ],
+      "nextButtonXPath": null,
+      "maxPages": null,
+      "waitAfterClickMs": null,
+      "ms": null
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "emergencia_mg_lares.csv"
+  }
+}
