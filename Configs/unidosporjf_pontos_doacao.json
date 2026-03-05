@@ -1,0 +1,60 @@
+{
+  "name": "Unidos por JF - Pontos de Doações",
+  "startUrl": "https://www.unidosporjf.com.br/doacoes",
+  "headless": false,
+  "timeoutSeconds": 30,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,'bg-card') and contains(@class,'border') and .//h2 and .//a[contains(.,'Google Maps')]]",
+      "timeoutSeconds": 30
+    },
+    {
+      "type": "ExtractRow",
+      "rowContainerXPath": "//div[contains(@class,'bg-card') and contains(@class,'border') and .//h2]",
+      "rowFields": [
+        {
+          "fieldName": "nome_local",
+          "relativeXPath": ".//h2[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "distancia",
+          "relativeXPath": ".//span[contains(.,'km')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "endereco",
+          "relativeXPath": ".//div[.//*[contains(@class,'lucide-map-pin')]]//span[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "horario",
+          "relativeXPath": ".//div[.//*[contains(@class,'lucide-clock')]]//span[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "telefone_texto",
+          "relativeXPath": ".//a[starts-with(@href,'tel:')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "telefone_href",
+          "relativeXPath": ".//a[starts-with(@href,'tel:')][1]",
+          "attribute": "href"
+        },
+        {
+          "fieldName": "maps_url",
+          "relativeXPath": ".//a[contains(.,'Google Maps')][1]",
+          "attribute": "href"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "unidosporjf_pontos_doacoes.csv"
+  }
+}

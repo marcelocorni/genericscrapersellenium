@@ -1,0 +1,75 @@
+{
+  "name": "AjudaJF - Pedidos",
+  "startUrl": "https://ajudajf.arctei.com.br/pedidos.html",
+  "headless": false,
+  "timeoutSeconds": 30,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,'item') and .//a[starts-with(@href,'https://wa.me/')]]",
+      "timeoutSeconds": 30
+    },
+    {
+      "type": "ExtractRow",
+      "rowContainerXPath": "//div[contains(@class,'item')]",
+      "rowFields": [
+        {
+          "fieldName": "nome",
+          "relativeXPath": ".//div[contains(@class,'item-name')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "endereco",
+          "relativeXPath": ".//div[contains(@class,'item-sub')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "status",
+          "relativeXPath": ".//div[contains(@class,'tag')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "necessidades_raw",
+          "relativeXPath": ".//div[contains(@class,'item-needs-chips')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "entrega_flag",
+          "relativeXPath": ".//div[contains(@class,'delivery-badge')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "detalhes",
+          "relativeXPath": ".//span[contains(@class,'item-detail-text')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "whatsapp_url",
+          "relativeXPath": ".//a[starts-with(@href,'https://wa.me/')][1]",
+          "attribute": "href"
+        },
+        {
+          "fieldName": "rota_url",
+          "relativeXPath": ".//a[contains(@href,'google.com/maps') or contains(@href,'www.google.com/maps') or contains(@href,'maps?q=')][1]",
+          "attribute": "href"
+        },
+        {
+          "fieldName": "telefone_onclick",
+          "relativeXPath": ".//button[contains(@onclick,'copyText(')][1]",
+          "attribute": "onclick"
+        },
+        {
+          "fieldName": "id",
+          "relativeXPath": ".//div[contains(@class,'item-id')][1]",
+          "attribute": "innerText"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "ajudajf_pedidos.csv"
+  }
+}

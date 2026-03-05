@@ -1,0 +1,55 @@
+{
+  "name": "Interdições JF",
+  "startUrl": "https://interdicoesjf.manus.space/",
+  "headless": false,
+  "timeoutSeconds": 30,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,'py-3') and contains(@class,'flex') and .//p[contains(@class,'text-slate-100')]]",
+      "timeoutSeconds": 30
+    },
+    {
+      "type": "ExtractRow",
+      "rowContainerXPath": "//div[contains(@class,'py-3') and contains(@class,'flex') and .//p[contains(@class,'text-slate-100')]]",
+      "rowFields": [
+        {
+          "fieldName": "local",
+          "relativeXPath": ".//p[contains(@class,'text-slate-100')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "status",
+          "relativeXPath": ".//span[contains(@class,'font-semibold')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "zona",
+          "relativeXPath": "(.//span[contains(@class,'text-slate-500')])[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "datahora",
+          "relativeXPath": "(.//span[contains(@class,'text-slate-500')])[2]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "observacao",
+          "relativeXPath": ".//p[contains(@class,'text-slate-400') and contains(@class,'line-clamp-2')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "bullet_class",
+          "relativeXPath": ".//span[contains(@class,'rounded-full') and contains(@class,'bg-')][1]",
+          "attribute": "class"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "interdicoes_jf.csv"
+  }
+}

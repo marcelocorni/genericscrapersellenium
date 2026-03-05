@@ -1,0 +1,55 @@
+{
+  "name": "Unidos por JF - Abrigos",
+  "startUrl": "https://www.unidosporjf.com.br/abrigos",
+  "headless": false,
+  "timeoutSeconds": 30,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,'bg-card') and contains(@class,'border') and .//h2 and .//a[contains(@href,'google.com/maps') or contains(@href,'maps/search')]]",
+      "timeoutSeconds": 30
+    },
+    {
+      "type": "ExtractRow",
+      "rowContainerXPath": "//div[contains(@class,'bg-card') and contains(@class,'border') and .//h2]",
+      "rowFields": [
+        {
+          "fieldName": "nome_abrigo",
+          "relativeXPath": ".//h2[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "distancia",
+          "relativeXPath": ".//span[contains(.,'km')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "endereco",
+          "relativeXPath": ".//div[.//*[contains(@class,'lucide-map-pin')]]//span[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "telefone_texto",
+          "relativeXPath": ".//a[starts-with(@href,'tel:')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "telefone_href",
+          "relativeXPath": ".//a[starts-with(@href,'tel:')][1]",
+          "attribute": "href"
+        },
+        {
+          "fieldName": "maps_url",
+          "relativeXPath": ".//a[contains(@href,'google.com/maps') or contains(@href,'maps/search')][1]",
+          "attribute": "href"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "unidosporjf_abrigos.csv"
+  }
+}

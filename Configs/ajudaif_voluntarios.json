@@ -1,0 +1,65 @@
+{
+  "name": "AjudaJF - Voluntários",
+  "startUrl": "https://ajudajf.arctei.com.br/voluntarios.html",
+  "headless": false,
+  "timeoutSeconds": 30,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,'vol-card') and .//a[starts-with(@href,'https://wa.me/')]]",
+      "timeoutSeconds": 30
+    },
+    {
+      "type": "ExtractRow",
+      "rowContainerXPath": "//div[contains(@class,'vol-card')]",
+      "rowFields": [
+        {
+          "fieldName": "nome",
+          "relativeXPath": ".//div[contains(@class,'vol-name')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "localizacao",
+          "relativeXPath": ".//div[contains(@class,'vol-location')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "disponibilidade",
+          "relativeXPath": ".//div[contains(@class,'vol-tag')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "ajuda_com_raw",
+          "relativeXPath": ".//div[contains(@class,'vol-chips')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "whatsapp_url",
+          "relativeXPath": ".//a[starts-with(@href,'https://wa.me/')][1]",
+          "attribute": "href"
+        },
+        {
+          "fieldName": "telefone_onclick",
+          "relativeXPath": ".//button[contains(@onclick,'copyText(')][1]",
+          "attribute": "onclick"
+        },
+        {
+          "fieldName": "maps_url",
+          "relativeXPath": ".//a[contains(@href,'google.com/maps') or contains(@href,'maps?q=')][1]",
+          "attribute": "href"
+        },
+        {
+          "fieldName": "id",
+          "relativeXPath": ".//div[contains(@class,'vol-id')][1]",
+          "attribute": "innerText"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "ajudajf_voluntarios.csv"
+  }
+}

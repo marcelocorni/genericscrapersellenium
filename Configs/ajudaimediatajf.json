@@ -1,0 +1,60 @@
+﻿{
+  "name": "Ajuda Imediata JF",
+  "startUrl": "https://ajuda-imediata.vercel.app/",
+  "headless": false,
+  "timeoutSeconds": 30,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,'bg-white') and contains(@class,'rounded-lg') and .//a[starts-with(@href,'https://wa.me/')]]",
+      "timeoutSeconds": 30
+    },
+    {
+      "type": "ExtractRow",
+      "rowContainerXPath": "//div[contains(@class,'bg-white') and contains(@class,'rounded-lg') and .//a[starts-with(@href,'https://wa.me/')]]",
+      "rowFields": [
+        {
+          "fieldName": "tipo",
+          "relativeXPath": ".//span[contains(@class,'uppercase')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "categoria",
+          "relativeXPath": ".//h3[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "bairro",
+          "relativeXPath": ".//span[contains(.,'📍')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "descricao",
+          "relativeXPath": ".//p[contains(@class,'border-b')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "nome",
+          "relativeXPath": ".//p[contains(@class,'font-medium')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "data",
+          "relativeXPath": ".//span[contains(@class,'text-xs')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "whatsapp_url",
+          "relativeXPath": ".//a[starts-with(@href,'https://wa.me/')][1]",
+          "attribute": "href"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "ajuda_imediata.csv"
+  }
+}

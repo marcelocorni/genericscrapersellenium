@@ -1,0 +1,50 @@
+{
+  "name": "AjudaJF - Pontos de coleta",
+  "startUrl": "https://ajudajf.arctei.com.br/pedidos.html#pontos",
+  "headless": false,
+  "timeoutSeconds": 30,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,'point-card') and .//div[contains(@class,'pt-name')]]",
+      "timeoutSeconds": 30
+    },
+    {
+      "type": "ExtractRow",
+      "rowContainerXPath": "//div[contains(@class,'point-card')]",
+      "rowFields": [
+        {
+          "fieldName": "nome",
+          "relativeXPath": ".//div[contains(@class,'pt-name')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "local_meta",
+          "relativeXPath": ".//div[contains(@class,'pt-meta')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "aceita_itens",
+          "relativeXPath": ".//div[contains(@class,'pt-items')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "rota_url",
+          "relativeXPath": ".//a[contains(@href,'google.com/maps') or contains(@href,'maps?q=')][1]",
+          "attribute": "href"
+        },
+        {
+          "fieldName": "endereco_onclick",
+          "relativeXPath": ".//button[contains(@onclick,'copyText(')][1]",
+          "attribute": "onclick"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "ajudajf_pontos_coleta.csv"
+  }
+}

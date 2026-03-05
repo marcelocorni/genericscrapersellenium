@@ -1,0 +1,50 @@
+{
+  "name": "MI-AUcolher",
+  "startUrl": "https://mi-au-ajuda.lovable.app/buscar",
+  "headless": false,
+  "timeoutSeconds": 30,
+  "userAgent": null,
+  "fields": [],
+  "steps": [
+    {
+      "type": "WaitFor",
+      "xpath": "//div[contains(@class,'rounded-xl') and contains(@class,'border') and .//a[starts-with(@href,'https://wa.me/')]]",
+      "timeoutSeconds": 30
+    },
+    {
+      "type": "ExtractRow",
+      "rowContainerXPath": "//div[contains(@class,'rounded-xl') and contains(@class,'border') and .//a[starts-with(@href,'https://wa.me/')]]",
+      "rowFields": [
+        {
+          "fieldName": "nome",
+          "relativeXPath": ".//h3[1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "localizacao",
+          "relativeXPath": ".//div[.//*[contains(@class,'lucide-map-pin')]][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "vagas",
+          "relativeXPath": ".//span[contains(.,'vaga')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "tags_raw",
+          "relativeXPath": ".//div[contains(@class,'flex') and contains(@class,'flex-wrap')][1]",
+          "attribute": "innerText"
+        },
+        {
+          "fieldName": "whatsapp_url",
+          "relativeXPath": ".//a[starts-with(@href,'https://wa.me/')][1]",
+          "attribute": "href"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "csvDelimiter": ";",
+    "fileNameTemplate": "mi_aucolher.csv"
+  }
+}

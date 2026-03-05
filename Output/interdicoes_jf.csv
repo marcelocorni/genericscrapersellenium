@@ -1,0 +1,145 @@
+﻿local;status;zona;datahora;observacao;bullet_class
+Estrada Athos Branco da Rosa (Bairro São Benedito);VIA LIBERADA;· Zona Leste;· 25/02/2026 08:30;Risco de deslizamento;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+Rua Eurico Viana (Vila Alpina);VIA LIBERADA;· Zona Leste;· 25/02/2026 08:30;Solo instável;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+Rua João Luís Alves (Vila Ideal);INTERDITADA;· Zona Sudeste;· 25/02/2026 09:00;Risco de deslizamento;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+Rua José Lourenço (Bairro Borboleta);VIA LIBERADA;· Cidade Alta;· 25/02/2026 09:00;totalmente fechada entre as ruas Júlio Menini e Augusto Thielman;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Luiz Balthazar Eberle, no Bairro Monte Castelo";VIA LIBERADA;· Zona Norte;· 25/02/2026 12:30;Deslizamento com vitimas;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+Estrada União Indústria BR-267;VIA LIBERADA;· Zona Sudeste;· 26/02/2026 13:20;Trânsito liberado;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Alameda Ilva Melo Reis, Santo Anônio";VIA LIBERADA;· Zona Leste;· 26/02/2026 09:21;Interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+Av. Olavo Bilac (Cerâmica - Curva Miséria);PARCIALMENTE LIVRE;· Zona Norte;· 26/02/2026 13:20;Interditada por risco de deslizamento;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+Avenida Garcia Rodrigues Paes – Acesso Norte (entre bairros Barbosa Lage e Araújo);PARCIALMENTE LIVRE;· Zona Norte;· 26/02/2026 13:20;"Interdição total de trecho devido à formação de cratera e erosão no pavimento, com obras emergenciais em andamento pela Defesa Civil e equipe técnica da prefeitura.";w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+"Avenida Surerus, Ladeira";VIA LIBERADA;· Zona Leste;· 26/02/2026 14:25;"quedas de barreiras em pontos da encosta que liga o bairro Ladeira ao Morro da Boiadeira, obstruindo a pista com terra e vegetação.";w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Avenida Vereador Laudelino Schettino, Democrata";PARCIALMENTE LIVRE;· Zona Norte;· 26/02/2026 13:45;Bloqueio preventivo: interditou totalmente a Rua Benjamin Guimarães a partir da Av. Ver. Laudelino Schettino devido ao alto risco de alagamento e instabilidade;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+"Estrada da Graminha, Graminha";VIA LIBERADA;· Zona Sul;· 26/02/2026 09:14;"Aparentemente todos os acessos ao Graminha estão interditados, Incluindo essa estrada que liga à Rio Branco e também a Estrada União Indústria";w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+Estrada Engenheiro Gentil Forn;INTERDITADA;· Cidade Alta;· 26/02/2026 13:20;interditada entre a rotatória do Vale do Ipê e o cruzamento com a Rua José Lourenço Kelmer.;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+Mergulhão (trecho de ligação central);VIA LIBERADA;· Região Central;· 26/02/2026 13:20;Interdição desfeita;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+Ponte Vermelha (Bairro Santa Terezinha);VIA LIBERADA;· Zona Nordeste;· 26/02/2026 13:20;Interdição desfeita;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Abílio José Gomes, Vila Ozanan";INTERDITADA;· Zona Leste;· 26/02/2026 08:52;Interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Acácia do Paraibuna, Bom Pastor";INTERDITADA;· Zona Sul;· 26/02/2026 13:29;alto risco de novas inundações e ao acúmulo de lama e detritos que tornam a pista intransitável;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Adolfo Euzébio de Carvalho, Vila Ideal";VIA LIBERADA;· Zona Leste;· 04/03/2026 14:23;escorregamentos de taludes;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Anhanguera, Vila Ideal";VIA LIBERADA;· Zona Sul;· 04/03/2026 14:23;interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Antônio Felet, Vale do Ipê";VIA LIBERADA;· Região Central;· 26/02/2026 13:20;interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Artesão Antônio de Oliveira, Adolfo Vireque";INTERDITADA;· Cidade Alta;· 26/02/2026 13:20;Interditada por risco de deslizamento;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+Rua Benjamin Guimarães - Democrata;VIA LIBERADA;· Zona Norte;· 26/02/2026 13:20;"Trânsito liberado em 02/03/2026, operando em mão dupla";w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Carlos Palmer, Vila Ozanan";VIA LIBERADA;· Zona Sudeste;· 26/02/2026 13:20;interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Coronel Marcelino Gonçalves, Centro";INTERDITADA;· Região Central;· 26/02/2026 14:32;Rua interditada e evacuada devido ao desmoronamento de uma casa;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Dr. Adair Calaes Lessa, Santa Cecília";INTERDITADA;· Zona Sul;· 26/02/2026 13:57;Risco de deslizamento de talude;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+Rua Eunice Weaver - Carlos Chagas;VIA LIBERADA;· Zona Norte;· 26/02/2026 13:20;interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+Rua Filonilia Carlota de Jesus - Vila Olavo Costa;VIA LIBERADA;· Zona Sudeste;· 26/02/2026 13:20;Deslizamentos diversos;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Francisco Altomar, Ipiranga";INTERDITADA;· Zona Sul;· 26/02/2026 13:20;Registro de escorregamento de talude;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Francisco Cerqueira Cruzeiro, bairro N. Senhora de Lourdes, próximo a Estrada Athos Brancos da Rosa";VIA LIBERADA;· Zona Sudeste;· 26/02/2026 09:26;Queda de poste com princípio de incêndio;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Geraldo Albano Fernandes, Cidade do Sol";VIA LIBERADA;· Zona Norte;· 26/02/2026 14:22;Bloqueios por entulho e lama;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Goiás, São Bernardo";INTERDITADA;· Zona Leste;· 26/02/2026 13:20;Interditada entre as Ruas Prof. Joaquim Queiroz e Ademar Ferreira Leite devido a abertura de buracos/rachaduras na pista;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Joaquim Vicente Guedes, Graminha";PARCIALMENTE LIVRE;· Zona Sul;· 26/02/2026 00:48;A Rua Joaquim Vicente Guedes está interditada.;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+"Rua Jorge Angel Livraga, Vila Ideal";INTERDITADA;· Zona Sudeste;· 26/02/2026 10:24;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Júlio Menini, Borboleta";VIA LIBERADA;· Cidade Alta;· 26/02/2026 13:20;Interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Leonora Goretti, Linhares";INTERDITADA;· Zona Leste;· 26/02/2026 13:20;interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Luiz Zudio, próximo ao Morro do Cristo";VIA LIBERADA;· Região Central;· 26/02/2026 10:02;"Escorregamento de talude, com via sendo fechada para trânsito de veículos";w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Melo Franco, São Mateus";PARCIALMENTE LIVRE;· Zona Sul;· 26/02/2026 14:05;"alagamentos severos em garagens de prédios próximos à praça de São Mateus e na própria Rua Melo Franco, devido ao transbordamento de córregos e à saturação do sistema de drenagem.";w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+"Rua Monsenhor Gustavo Freire, Dom Bosco (no trecho entre as ruas Cruzador Bahia e Araguari)";INTERDITADA;· Zona Sul;· 26/02/2026 13:20;Interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+Rua Olegário Maciel (entorno da região);VIA LIBERADA;· Região Central;· 26/02/2026 08:40;"Interditada no trecho a partir da Rua Padre Café até a entrada do Bairro Dom Bosco,";w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Otávio Pereira Torres, no bairro Bonfim";VIA LIBERADA;· Zona Leste;· 26/02/2026 00:48;"Há um cabo de energia rompido sob a via, oferecendo muito perigo.";w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Prof. Franscico Faria, Bairu (entre as ruas Américo Lobo e Eugênio Fontainha)";INTERDITADA;· Zona Leste;· 26/02/2026 13:37;via sofreu danos estruturais (asfalto que cedeu);w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Prof. Clóvis Jaguaribe, nº 25 ao 80";INTERDITADA;· Zona Sul;· 04/03/2026 14:23;INTERDITADA;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Sebastião da Costa, Vila Alpina";VIA LIBERADA;· Zona Leste;· 26/02/2026 14:10;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Sebastião Nunes da Costa, Jardim de Alá";VIA LIBERADA;· Zona Sul;· 26/02/2026 13:20;interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Avenida Prefeito Melo Reis, sentido Aeroporto da Serrinha";VIA LIBERADA;· Zona Sul;· 26/02/2026 00:48;Avenida Prefeito Melo Reis liberada para trânsito após retirada de árvore caída.;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+Avenida Deusdedith Salgado;VIA LIBERADA;· Zona Sul;· 26/02/2026 00:48;"Queda de árvore fecha pista à direita da Avenida Deusdedith Salgado, sentido BR-040.";w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+Avenida Itamar Franco na subida (entre o Hospital Monte Sinai e a entrada da UFJF);VIA LIBERADA;· Cidade Alta;· 02/03/2026 10:49;"Agentes de trânsito estão atuando na normalização do fluxo na Av. Presidente Itamar Franco, no acesso ao Portão Sul da UFJF. A pista de subida está liberada para o fluxo e a mão dupla desfeita.";w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Avenida Antônio Miranda, Vila Ideal";INTERDITADA;· Zona Sudeste;· 27/02/2026 17:30;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Final da Rua Adelaide Campos de Resende, Parque Burnier";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Final da Rua Francisco Gonçalo de Faria, Parque Burnier";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua C, Parque Burnier";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Constantino Paleta, Paineiras trecho acima da Olegário Maciel";INTERDITADA;· Região Central;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Diva Garcia, Linhares";PARCIALMENTE LIVRE;· Zona Leste;· 27/02/2026 17:30;"A Rua Diva Garcia está com o trânsito bloqueado no sentido Centro, desde o trecho inicial, no Vitorino Braga, até o retorno anterior à Rua Luiz Fávero.";w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+"Rua do Carmelo, Paineiras, trecho acima da Olegário Maciel";INTERDITADA;· Região Central;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua do Monte, Vitorino Braga, do nº 314 até o nº 388";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Defesa Civil orienta evacuação completa de toda o trecho da Rua do Monte do nº314 até o n°388 no bairro Vitorino Braga.;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Dr. Augusto Eckman, Jardim Natal";INTERDITADA;· Zona Norte;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Expedicionário Antônio Novaes, Monte Castelo";INTERDITADA;· Zona Norte;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Giuseppe Novelino, Vila Ideal";INTERDITADA;· Zona Sudeste;· 27/02/2026 17:30;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Halfeld, Paineiras, trecho acima da Olegário Maciel";INTERDITADA;· Região Central;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua João Luzia, bairro Três Moinhos";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua José Claro Dia, Dom Bosco";INTERDITADA;· Cidade Alta;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua José de Castro Ribeiro, bairro Três Moinhos";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua José Luiz Flores, bairro Três Moinhos";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua José Monteiro, Vila Ideal";INTERDITADA;· Zona Sudeste;· 27/02/2026 17:30;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua José Roque Souza, Parque Burnier";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Kátia Falconi, Dom Bosco";INTERDITADA;· Cidade Alta;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Luís Sansão, Paineiras, trecho acima da Olegário Maciel";INTERDITADA;· Região Central;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Mammed Camilo, Esplanada";INTERDITADA;· Zona Norte;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Manoel Clemente, Três Moinhos";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Marechal Deodoro, Paineiras, trecho acima da Olegário Maciel";INTERDITADA;· Região Central;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Maria Florice dos Santos, bairro Três Moinhos";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Miracema, Vila Ideal";INTERDITADA;· Zona Sudeste;· 27/02/2026 17:30;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Natalina de Andrade Guerra, Três Moinhos";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Natalino Jose de Paula, Parque Burnier";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Nicolau Capelli, Esplanada";INTERDITADA;· Zona Norte;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Pasteur, Paineiras, trecho acima da Olegário Maciel";INTERDITADA;· Região Central;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Redentor, Paineiras, trecho acima da Olegário Maciel";INTERDITADA;· Região Central;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Renato Cruz Frederico, Paineiras, trecho acima da Olegário Maciel";INTERDITADA;· Região Central;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Tenente Lucas Drummond, Jardim Natal";INTERDITADA;· Zona Norte;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Urias Fonseca, Santa Rita";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Vera Consuelo Nascimento, Vila Ideal";INTERDITADA;· Zona Sudeste;· 27/02/2026 17:30;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Vicente Paulo Bacelar, Três Moinhos";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Walquirio Seixas de Faria, Esplanada";INTERDITADA;· Zona Norte;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Ruas Silvério da Silveira, Dom Bosco";INTERDITADA;· Cidade Alta;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+Rua Dr. José Eutrópio (Santa Terezinha);VIA LIBERADA;· Zona Nordeste;· 27/02/2026 11:34;Interdição desfeita;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Thiers Ceruti, Bom Clima";PARCIALMENTE LIVRE;· Zona Nordeste;· 27/02/2026 14:08;Deslizamento de terra;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+"Rua José Monteiro Viana, Bom Pastor";PARCIALMENTE LIVRE;· Zona Sul;· 27/02/2026 14:37;Deslizamento de terra;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+"Rua José Augusto Araújo n° 205 até o n° 53, Retiro";INTERDITADA;· Zona Sul;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Detetive José Felipe, Jóquei I";INTERDITADA;· Zona Norte;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua São Vicente – lado par, toda a extensão, Costa Carvalho";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+Avenida Mascarenhas – no trecho sobre a Rua São Vicente;INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Valdomiro Elói do Amaral até a esquina com a Rua Benício de Souza Rocha, Cruzeiro do Sul";INTERDITADA;· Zona Sul;· 27/02/2026 21:20;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Rosalina Praxedes do nº 34 até o nº316, Santos Anjos";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Dr. Geraldo Paleta, Santa Rita a partir do nº400";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;"Deslizamento de terra na Rua Geraldo Paleta, no bairro Santa Rita. A Defesa Civil orienta evacuação da rua no bairro Santa Rita de Cássia: R. Dr. Geraldo Paleta, a partir do número 400. Quem precisar deve se dirigir para o abrigo mais próximo: E. M. Áurea Bicalho (R. Odilon Braga, 119 - Linhares).";w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Miguel Marcos Peres do n° 58 ao 205, Jardim Natal";INTERDITADA;· Zona Norte;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Rita Monteiro, Santa Cecilia";PARCIALMENTE LIVRE;· Zona Leste;· 28/02/2026 10:15;Deslizamento de terra;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+"Avenida Senhor dos Passos, Subida do Parque das Águas";INTERDITADA;· Zona Norte;· 28/02/2026 10:33;Deslizamento de terra;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Domingos Del Duca, no Bairro de Lourdes";PARCIALMENTE LIVRE;· Zona Sudeste;· 28/02/2026 10:42;Deslizamento de terra;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+"Rua Professor Lander, Vitorino Braga";VIA LIBERADA;· Zona Sudeste;· 28/02/2026 13:11;Via liberada para veículos leves conforme notícia PJF de 03/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Av. Pedro Henrique Krambeck, do número 225 até o número 677, São Pedro";INTERDITADA;· Cidade Alta;· 28/02/2026 14:25;"A Defesa Civil orienta evacuação da rua no bairro São Pedro: Av. Pedro Henrique Krambeck, do número 225 até o número 677. Quem precisar deve se dirigir para o abrigo mais próximo: E. M. Doutor Adhemar Rezende de Andrade (Av. Sr. dos Passos, 1596 - São Pedro).";w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Pedro Moreira Cavalcanti do n° 160 ao 282, Jardim Natal";INTERDITADA;· Zona Norte;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Otávio Schettino do n° 310 até a esquina com a rua Pedro Moreira Cavalcanti, Jardim Natal";INTERDITADA;· Zona Norte;· 28/02/2026 11:49;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Jorge Knopp, Progresso (apenas o trecho conhecido como ""Beco do Rato"")";INTERDITADA;· Zona Leste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Augusto Bragagnolo, Santa Luzia";INTERDITADA;· Zona Sul;· 28/02/2026 21:12;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Arcânjo de Campos Miranda, Eldorado";INTERDITADA;· Zona Nordeste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua. Prof. Pelino de Oliveira, Eldorado";INTERDITADA;· Zona Nordeste;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Luiz Basílio Castor, do n° 15 ao n° 72, Santa Luzia";INTERDITADA;· Zona Sul;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Antônio Fellet, Borboleta";VIA LIBERADA;· Cidade Alta;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua José Nicodemos, Santa Luzia";VIA LIBERADA;· Zona Sul;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Maestro Max Gefter, São Mateus";VIA LIBERADA;· Zona Sul;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Pedro Botti, esquina com a Rua Melo Franco, São Mateus";VIA LIBERADA;· Zona Sul;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Antônio Joaquim de Melo, Retiro";VIA LIBERADA;· Zona Sudeste;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua José Martins da Silva, Cerâmica";VIA LIBERADA;· Zona Norte;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Carlos Pálmer, Bom Pastor";VIA LIBERADA;· Zona Sul;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Luís Rocha, Eldorado";VIA LIBERADA;· Zona Nordeste;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Almir Monteiro, Santa Cecília";VIA LIBERADA;· Zona Sul;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Luciano Monteiro, Santa Cecília";VIA LIBERADA;· Zona Sul;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Onofre Oliveira Salles, Barbosa Lage";VIA LIBERADA;· Zona Norte;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Cidade do Sol, Cidade do Sol";VIA LIBERADA;· Zona Norte;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Francisco Sabino de Barros, Bandeirantes";VIA LIBERADA;· Zona Nordeste;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Joaquim Gonçalves Ledo, Vila Alpina";VIA LIBERADA;· Zona Leste;· 01/03/2026 20:58;Via liberada conforme notícia PJF de 01/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua São João del rei, Santa Terezinha";PARCIALMENTE LIVRE;· Zona Nordeste;· 02/03/2026 09:00;Parcialmente liberada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+Rua Senador Feliciano Pena;VIA LIBERADA;· Zona Nordeste;· 02/03/2026 09:00;Interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Belizário de Castro, Grajaú";INTERDITADA;· Zona Sudeste;· 02/03/2026 17:13;Interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Bernardo Mascarenhas, Fábrica (Curva da Miséria)";INTERDITADA;· Zona Norte;· 02/03/2026 17:13;Interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Farmacêutico José Mostaro, Alto dos Passos";VIA LIBERADA;· Zona Sul;· 02/03/2026 17:13;Interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua João Rodrigues Vieira, Vila Ideal";VIA LIBERADA;· Zona Sudeste;· 04/03/2026 14:23;Interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Elmira Celestina Fontes, Cêramica";INTERDITADA;· Zona Norte;· 02/03/2026 21:17;Interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Cônego Roussin, Bairro Industrial";PARCIALMENTE LIVRE;· Zona Norte;· 03/03/2026 10:10;Finalizando a liberação;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+"Rua João Henrique Vila Real, Vitorino Braga";VIA LIBERADA;· Zona Sudeste;· 03/03/2026 10:10;Finalizando a liberação;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Vitorino Braga, Vitorino Braga";INTERDITADA;· Zona Sudeste;· 03/03/2026 10:10;Interditada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Escoteiro Fernando César, Nova Era";VIA LIBERADA;· Zona Norte;· 03/03/2026 10:10;Liberada;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Violeta dos Santos, Democrata";VIA LIBERADA;· Zona Norte;· 03/03/2026 11:05;Rua irá operar em mão-dupla de acordo com o site da PJF em 02/03/2026;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Ouro Fino, Bonfim";INTERDITADA;· Zona Nordeste;· 03/03/2026 13:27;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Vereador José Gasparete, no Vale do Ipê";PARCIALMENTE LIVRE;· Zona Oeste;· 04/03/2026 10:10;Limpeza de pista;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+"Rua Víctor Spagnolo, Santa Luzia";PARCIALMENTE LIVRE;· Zona Sul;· 04/03/2026 10:10;veículos leves;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+"Rua Dr. Jamil Altaf, no Bairro Vale do Ipê";VIA LIBERADA;· Zona Oeste;· 04/03/2026 10:10;;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua José Basílio da Costa,Jóquei Clube";VIA LIBERADA;· Zona Norte;· 04/03/2026 10:10;;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Franklin de Paula Marquês, Bairro Barbosa Lage";VIA LIBERADA;· Zona Norte;· 04/03/2026 10:10;;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-green-500
+"Rua Eng. Murilo Miranda de Andrade, Paineiras (todo o trecho)";INTERDITADA;· Zona Central;· 04/03/2026 13:25;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Dr. Ignácio de Assis Villaça ( conhecida também como Rua G), Vila Olavo Costa - todo o trecho";INTERDITADA;· Zona Sudeste;· 04/03/2026 13:25;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Cônego José Maria de Assunção, Santa Luzia, nº 442 ao 561";INTERDITADA;· Zona Sul;· 04/03/2026 13:25;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
+"Rua Rosa Sffeir, Grajaú, trecho entre n 375 ao n 585";PARCIALMENTE LIVRE;· Zona Sul;· 04/03/2026 14:23;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-orange-500
+"Rua Baependi do n 142 , Vitorino Braga, até a bifurcação para a Estrada do Grotão";INTERDITADA;· Zona Sul;· 04/03/2026 13:25;Evacuação por segurança;w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-red-500
