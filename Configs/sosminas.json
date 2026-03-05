@@ -69,6 +69,6 @@
   ],
   "output": {
     "csvDelimiter": ";",
-    "fileNameTemplate": "sosjf_voluntarios_{yyyyMMdd_HHmmss}.csv"
+    "fileNameTemplate": "sosminas_voluntarios.csv"
   }
 }
